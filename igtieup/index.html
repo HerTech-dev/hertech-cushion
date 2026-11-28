@@ -311,6 +311,8 @@
 <script>
 (function () {
   // 遷移先LP（分野 × 年代）
+  // ※ 普段の変更は同じフォルダの links.json を編集する。
+  //   下のURLは links.json が読み込めなかったときの予備（フォールバック）。
   var LP = {
     wd: {
       20: "https://lp.her-tech.jp/20wdig-pm",
@@ -323,6 +325,27 @@
       40: "https://lp.her-tech.jp/40veyt-pm"
     }
   };
+
+  // links.json を読み込み、正しいURLだけ LP に上書きする
+  function isValidUrl(u) {
+    if (typeof u !== "string") return false;
+    try { var x = new URL(u); return x.protocol === "https:"; } catch (e) { return false; }
+  }
+  var linksReady = fetch("links.json?t=" + Date.now(), { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (data) {
+      ["wd", "ve"].forEach(function (f) {
+        ["20", "30", "40"].forEach(function (a) {
+          if (data && data[f] && isValidUrl(data[f][a])) LP[f][a] = data[f][a];
+        });
+      });
+    })
+    .catch(function () { /* 読み込めなくても予備のURLで遷移する */ });
+
+  // 読み込みを待つのは最大1.5秒まで（それ以上かかる場合は予備のURLで進む）
+  function waitLinks() {
+    return Promise.race([linksReady, new Promise(function (res) { setTimeout(res, 1500); })]);
+  }
 
   var field = null;
 
@@ -376,14 +399,17 @@
 
   document.querySelectorAll("[data-age]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      if (!field) return;
-      var dest = buildUrl(LP[field][btn.dataset.age]);
-      // GTM導入時に計測できるようにイベントを積む
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: "cushion_select", cushion_field: field, cushion_age: btn.dataset.age, cushion_dest: dest });
+      if (!field || btn.classList.contains("pressed")) return;
+      var f = field, age = btn.dataset.age, start = Date.now();
       btn.classList.add("pressed");
       setTimeout(function () { document.querySelector(".stage").classList.add("leaving"); }, 100);
-      setTimeout(function () { window.location.href = dest; }, 330);
+      waitLinks().then(function () {
+        var dest = buildUrl(LP[f][age]);
+        // GTM導入時に計測できるようにイベントを積む
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: "cushion_select", cushion_field: f, cushion_age: age, cushion_dest: dest });
+        setTimeout(function () { window.location.href = dest; }, Math.max(0, 330 - (Date.now() - start)));
+      });
     });
   });
 

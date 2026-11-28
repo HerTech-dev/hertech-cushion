@@ -7,6 +7,7 @@ IGストーリーのタイアップリンクから流入したユーザーに「
 公開URL：https://event.her-tech.jp/ （GitHub Pages ＋ カスタムドメイン）
 
 - `igtieup/index.html` … IGタイアップ用クッションページ本体（HTML / CSS / JS を1ファイルに集約）→ https://event.her-tech.jp/igtieup/
+- `igtieup/links.json` … 遷移先LPのURL一覧（ここを編集すればLPを差し替えられる）
 - `igtieup/assets/` … アイコン・イラスト画像
 - `index.html` … ルートにアクセスされた場合は https://her-tech.jp/ へ転送
 - `CNAME` … カスタムドメイン設定（event.her-tech.jp）。削除しないこと
@@ -20,7 +21,16 @@ IGストーリーのタイアップリンクから流入したユーザーに「
 | Webデザイン | lp.her-tech.jp/20wdig-pm | lp.her-tech.jp/30wdig-pm | lp.her-tech.jp/40wdig-pm |
 | 動画編集 | lp.her-tech.jp/20veig-pm | lp.her-tech.jp/30veig-pm | lp.her-tech.jp/40veyt-pm |
 
-変更する場合は `igtieup/index.html` 内の `var LP = { ... }` を編集する。
+### 遷移先LPの変更方法（コードの編集は不要）
+
+1. GitHubで `igtieup/links.json` を開き、右上の鉛筆マーク（Edit）を押す
+2. 変更したいURLだけ書き換える（`wd`＝Webデザイン、`ve`＝動画編集、`20`/`30`/`40`＝年代。40は40代以上）
+3. 「Commit changes」で保存 → 数分〜最大10分ほどで反映
+
+注意
+- URLは `https://` から始めること。`"` や `,` を消さないこと（JSONの形が崩れる）
+- links.json が壊れていたり、URLが不正だったりした場合は、`igtieup/index.html` 内に書いてある予備のURLで遷移する（ページは止まらない）
+- 予備のURLも最新にしておきたい場合は、`igtieup/index.html` の `var LP = { ... }` も合わせて更新する
 
 ## パラメータの引き継ぎ
 
