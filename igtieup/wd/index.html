@@ -321,7 +321,7 @@
       waitLinks().then(function () {
         var dest = buildUrl(LP[age]);
         window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ event: "cushion_select", cushion_page: "igwd", cushion_field: "wd", cushion_age: age, cushion_dest: dest });
+        window.dataLayer.push({ event: "cushion_select", cushion_page: "igtieup-wd", cushion_field: "wd", cushion_age: age, cushion_dest: dest });
         setTimeout(function () { window.location.href = dest; }, Math.max(0, 330 - (Date.now() - start)));
       });
     });
