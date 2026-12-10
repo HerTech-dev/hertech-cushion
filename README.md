@@ -9,6 +9,8 @@ IGストーリーのタイアップリンクから流入したユーザーに「
 - `igtieup/index.html` … IGタイアップ用クッションページ本体（HTML / CSS / JS を1ファイルに集約）→ https://event.her-tech.jp/igtieup/
 - `igtieup/links.json` … 遷移先LPのURL一覧（ここを編集すればLPを差し替えられる）
 - `igtieup/assets/` … アイコン・イラスト画像
+- `igwd/index.html` … Webデザイン専用のクッションページ（分野の選択なし、年代だけ選ぶ）→ https://event.her-tech.jp/igwd/
+- `igwd/links.json` … igwd の遷移先LP（`20` / `30` / `40` の3本）
 - `index.html` … ルートにアクセスされた場合は https://her-tech.jp/ へ転送
 - `CNAME` … カスタムドメイン設定（event.her-tech.jp）。削除しないこと
 

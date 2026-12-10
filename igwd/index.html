@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FBEDEC">
+<title>Webデザイン 無料イベントのご案内｜HerTech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Zen+Maru+Gothic:wght@500;700;900&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* 色はモック画像の見た目の平均色（中央値）から採取 */
+    --rose: #EF7979;        /* STEP1：アクティブ文字 */
+    --rose-dot: #F19D96;    /* STEP1：①の丸 */
+    --blue: #61A6D4;        /* 動画編集の矢印 */
+    --chev-rose: #F27474;   /* Webデザインの矢印 */
+    --navy: #254664;        /* STEP1：文字 */
+    --gray: #7F94A2;        /* STEP1：未選択ラベル */
+    --q1: #7B91A6;          /* STEP1：QUESTION */
+    --gray-dot: #D0DDE1;
+    --line-rose: #F7CDD2;   /* Webデザイン枠 */
+    --line-blue: #CFE2EE;   /* 動画編集枠 */
+    --deep: #CC606F;        /* STEP2：アクティブ文字 */
+    --deep-dot: #CE6671;
+    --peach-dot: #E29C7E;   /* STEP2：完了チェック */
+    --brown: #6C554F;       /* STEP2：文字 */
+    --q2: #69534C;
+    --b20: #E8AFB7; --b30: #C9D4E0; --b40: #EED0C7;   /* STEP2：枠 */
+    --c20: #CC6673; --c30: #87A7C3; --c40: #D38972;   /* STEP2：矢印 */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: "M PLUS Rounded 1c", "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
+    background: #FEFAF9;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+  /* ================= 背景（水彩風のにじみ＋細い白線） ================= */
+  .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden;
+    background: linear-gradient(180deg, #FDF5F4 0%, #FEFBFB 45%, #FEFAF9 100%);
+  }
+  .bg::after { /* 紙っぽい質感 */
+    content: ""; position: absolute; inset: 0; opacity: .12; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .45 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .bg svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .wrap {
+    max-width: 460px; margin: 0 auto; min-height: 100vh; min-height: 100svh;
+    padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+  }
+
+  /* ================= QUESTION ラベル ================= */
+  .qlabel { text-align: center; margin-bottom: 10px; }
+  .wd-only .qlabel { margin: 24px 0 34px; }
+  .qlabel svg { display: block; width: 30px; height: 14px; margin: 0 auto 8px; }
+  .qlabel span { font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .32em; padding-left: .32em; color: var(--q1); }
+
+  /* ================= ステップ表示（2段） ================= */
+  .steps { position: relative; display: flex; justify-content: center; gap: 0; margin-bottom: 26px; }
+  .steps .step { width: 150px; text-align: center; position: relative; z-index: 1; }
+  .steps .dot {
+    width: 32px; height: 32px; margin: 0 auto 8px; border-radius: 50%;
+    display: grid; place-items: center; color: #fff; font-size: 16px; font-weight: 700;
+    background: var(--gray-dot);
+  }
+  .steps .dot svg { width: 15px; height: 15px; }
+  .steps .lb { font-size: 13px; font-weight: 700; color: var(--gray); white-space: nowrap; }
+  .steps .bar { position: absolute; top: 14px; left: 50%; width: 120px; margin-left: -60px; height: 4px; border-radius: 2px; }
+  /* STEP1 */
+  /* STEP2 */
+
+
+  /* ステップ表示：2ページ共通。色は統一し、状態だけ滑らかに変わる */
+  .steps .bar { background: #D6DEE2; overflow: hidden; }
+  .steps .fill { display: block; height: 100%; width: 45%; border-radius: 2px; background: linear-gradient(90deg, #F5C3BE, #F19D96); transition: width .55s cubic-bezier(.22,1,.36,1); }
+  .steps[data-step="2"] .fill { width: 100%; }
+  .steps .dot { position: relative; transition: background-color .4s ease; }
+  .steps .lb { transition: color .4s ease; }
+  .steps .dot .num, .steps .dot .ck { transition: opacity .3s ease, transform .3s ease; }
+  .steps .dot .ck { position: absolute; left: 50%; top: 50%; margin: -7.5px 0 0 -7.5px; opacity: 0; transform: scale(.6); }
+  .steps[data-step="1"] .s1 .dot, .steps[data-step="2"] .s1 .dot, .steps[data-step="2"] .s2 .dot { background: var(--rose-dot); }
+  .steps[data-step="1"] .s1 .lb, .steps[data-step="2"] .s2 .lb { color: var(--rose); }
+  .steps[data-step="2"] .s1 .dot .num { opacity: 0; transform: scale(.6); }
+  .steps[data-step="2"] .s1 .dot .ck { opacity: 1; transform: none; }
+
+  /* 選択肢の数が違っても、フッターの位置が動かないよう高さをそろえる */
+  .stage { min-height: 330px; }
+
+  /* ================= 見出し ================= */
+  .title {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    font-weight: 800; text-align: center; letter-spacing: .04em; line-height: 1.45;
+  }
+  .title .spark { flex: none; width: 28px; height: 32px; }
+  .title .spark.r { transform: scaleX(-1); }
+  .panel .title { color: var(--navy); font-size: 27px; margin-bottom: 22px; }
+  .wave { display: block; width: 150px; height: 12px; margin: 0 auto 20px; }
+
+  /* ================= パネル切替 ================= */
+  /* 画面遷移：今の画面がふわっと抜けて、次の画面が横から入る（戻るときは逆向き） */
+  .panel { display: none; }
+  .panel.show { display: block; }
+  .panel.leave-fwd  { animation: leaveFwd .22s cubic-bezier(.4,0,1,1) forwards; }
+  .panel.leave-back { animation: leaveBack .22s cubic-bezier(.4,0,1,1) forwards; }
+  .panel.enter-fwd  { animation: enterFwd .5s cubic-bezier(.22,1,.36,1) backwards; }
+  .panel.enter-back { animation: enterBack .5s cubic-bezier(.22,1,.36,1) backwards; }
+  @keyframes leaveFwd  { to { opacity: 0; transform: translateX(-28px); } }
+  @keyframes leaveBack { to { opacity: 0; transform: translateX(28px); } }
+  @keyframes enterFwd  { from { opacity: 0; transform: translateX(32px); } to { opacity: 1; transform: none; } }
+  @keyframes enterBack { from { opacity: 0; transform: translateX(-32px); } to { opacity: 1; transform: none; } }
+  /* 入ってくる画面の中身を少しずつ時間差で */
+  .panel.enter-fwd .title, .panel.enter-back .title,
+  .panel.enter-fwd .opt-i, .panel.enter-back .opt-i { animation: rise .5s cubic-bezier(.22,1,.36,1) backwards; }
+  .panel .opt-i:nth-child(1) { animation-delay: .06s; }
+  .panel .opt-i:nth-child(2) { animation-delay: .12s; }
+  .panel .opt-i:nth-child(3) { animation-delay: .18s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  /* STEP2に入ったとき、ステップのバーが左から伸びる */
+  /* LPへ移るときは画面全体をふわっと消す */
+  .stage.leaving { opacity: 0; transform: translateY(-8px); transition: opacity .25s ease, transform .25s ease; }
+  @media (prefers-reduced-motion: reduce) {
+    .panel.leave-fwd, .panel.leave-back, .panel.enter-fwd, .panel.enter-back,
+    .panel .title, .panel .opt-i { animation: none !important; }
+    .steps .fill, .steps .dot, .steps .lb { transition: none !important; }
+    .stage.leaving { transition: none; }
+  }
+
+  /* ================= STEP1：分野カード ================= */
+  .fields { display: grid; gap: 16px; }
+  .field {
+    display: flex; align-items: center; width: 100%; height: 120px;
+    padding: 0 18px 0 12px; border-radius: 26px;
+    background: #FEFEFE;
+    border: 1.5px solid var(--line-rose);
+    box-shadow: 0 6px 18px rgba(240,150,150,.10);
+    text-align: left; transition: transform .12s ease, box-shadow .2s ease;
+  }
+  .field.ve { border-color: var(--line-blue); box-shadow: 0 6px 18px rgba(120,170,215,.10); }
+  .field:active, .age:active { transform: scale(.98); }
+  .field img { flex: none; width: 98px; height: 98px; object-fit: contain; }
+  .field .sep { flex: none; width: 1.5px; height: 64px; background: #D0DBDF; margin: 0 14px 0 4px; }
+  .field .name { flex: 1; font-size: 28px; font-weight: 800; color: var(--navy); letter-spacing: .02em; white-space: nowrap; }
+  .chev { flex: none; width: 28px; height: 28px; }
+  .chev.rose { color: var(--chev-rose); } .chev.blue { color: var(--blue); }
+  .chev.c20 { color: var(--c20); } .chev.c30 { color: var(--c30); } .chev.c40 { color: var(--c40); }
+
+  .foot { margin-top: 22px; text-align: center; }
+  .foot .ill { position: relative; height: 56px; margin-bottom: 8px; }
+  .foot .ill img { height: 56px; }
+  .foot .ill .tw { position: absolute; top: 24px; width: 18px; height: 18px; }
+  .foot .ill .tw.l { left: calc(50% - 150px); }
+  .foot .ill .tw.r { right: calc(50% - 150px); }
+  .foot p { font-size: 15px; font-weight: 700; color: #617383; letter-spacing: .08em; }
+
+  /* ================= STEP2：年代カード ================= */
+  .ages { display: grid; gap: 14px; }
+  .age {
+    position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 86px;
+    border-radius: 22px; background: #FCF9F8;
+    border: 1.5px solid var(--b20);
+    box-shadow: 0 5px 14px rgba(206,102,118,.07);
+    transition: transform .12s ease, box-shadow .2s ease;
+  }
+  .age.a30 { border-color: var(--b30); box-shadow: 0 5px 14px rgba(132,166,196,.07); }
+  .age.a40 { border-color: var(--b40); box-shadow: 0 5px 14px rgba(214,138,114,.07); }
+  .age .name { font-size: 28px; font-weight: 800; color: var(--navy); letter-spacing: .03em; }
+  .age .chev { position: absolute; right: 22px; top: 50%; margin-top: -14px; }
+
+
+  /* ================= 押せる感じ（クリッカブル感） ================= */
+  /* ① 下に厚みのある影でボタンらしく */
+  .field, .age { --edge: #F7D3D7; --glow: rgba(240,150,150,.14); cursor: pointer; }
+  .field.ve, .age.a30 { --edge: #D3E3EF; --glow: rgba(120,170,215,.14); }
+  .age.a20 { --edge: #F1CDD2; --glow: rgba(206,102,118,.12); }
+  .age.a40 { --edge: #F3DDD3; --glow: rgba(214,138,114,.12); }
+  .field, .age, .field.ve, .age.a30, .age.a40 {
+    box-shadow: 0 4px 0 var(--edge), 0 8px 18px var(--glow);
+    transition: transform .12s ease, box-shadow .12s ease, background-color .15s ease;
+  }
+  /* ② 押したときに沈む */
+  .field:active, .age:active, .field.pressed, .age.pressed {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--edge), 0 3px 8px var(--glow);
+  }
+  .field.pressed { background: #FFF8F8; }
+  .field.ve.pressed { background: #F8FBFE; }
+  .age.pressed { background: #FFFDFC; }
+  .field:focus-visible, .age:focus-visible { outline: 3px solid #9CC3E3; outline-offset: 3px; }
+
+  @media (hover: hover) {
+    .field:hover, .age:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--edge), 0 12px 24px var(--glow); }
+  }
+
+  @media (max-width: 360px) {
+    .panel .title { font-size: 21px; }
+    .field .name, .age .name { font-size: 23px; }
+    .field img { width: 84px; height: 84px; }
+    .steps .step { width: 130px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <svg viewBox="0 0 390 844" preserveAspectRatio="none" fill="none">
+    <defs>
+      <filter id="wc" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="10"/><feGaussianBlur stdDeviation="3"/></filter>
+      <linearGradient id="gPink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FADFDE"/><stop offset="1" stop-color="#FDF0EF"/></linearGradient>
+      <linearGradient id="gPeach" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FEF6F3"/><stop offset="1" stop-color="#FEF9F7"/></linearGradient>
+      <linearGradient id="gBlue" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#C3DAE6"/><stop offset="1" stop-color="#E3EEF4"/></linearGradient>
+      <linearGradient id="gPinkB" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F7D6DB"/><stop offset="1" stop-color="#FCEBEC"/></linearGradient>
+      <linearGradient id="gBlueR" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E8EFF5"/><stop offset="1" stop-color="#F4F7FA"/></linearGradient>
+    </defs>
+    <g filter="url(#wc)">
+      <path d="M-10 -10 H170 C120 30 70 70 40 140 C25 175 10 200 -10 215 Z" fill="url(#gPink)"/>
+      <path d="M270 -10 H400 V220 C375 185 358 135 342 95 C325 50 300 20 270 -10 Z" fill="url(#gPeach)"/>
+      <!-- STEP1：左下が水色、右下がピンク -->
+      <g class="bg-p1">
+        <path d="M-10 700 C50 708 95 735 130 775 C150 800 165 828 175 854 H-10 Z" fill="url(#gPinkB)" opacity=".8"/>
+        <path d="M-10 760 C60 762 120 790 165 830 C175 838 182 846 186 854 H-10 Z" fill="url(#gBlue)"/>
+        <path d="M400 700 C370 730 345 765 325 800 C312 822 305 840 300 854 H400 Z" fill="url(#gPinkB)"/>
+      </g>
+    </g>
+    <path d="M-10 120 C40 60 90 40 130 60" stroke="#fff" stroke-opacity=".9" stroke-width="1.2"/>
+    <circle cx="40" cy="58" r="9" stroke="#fff" stroke-opacity=".9" stroke-width="1.2"/>
+    <path d="M250 854 C290 780 340 760 400 770" stroke="#fff" stroke-opacity=".9" stroke-width="1.2"/>
+    <circle cx="350" cy="790" r="10" stroke="#fff" stroke-opacity=".9" stroke-width="1.2"/>
+  </svg>
+</div>
+
+<!-- 共通パーツ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="spark" viewBox="0 0 28 32"><g fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M14 3l6 12"/><path d="M4 13l14 7"/><path d="M4 26l14-3"/></g></symbol>
+  <symbol id="rays" viewBox="0 0 30 14"><g fill="none" stroke-width="2" stroke-linecap="round"><path d="M15 1v8"/><path d="M5 3l4 7"/><path d="M25 3l-4 7"/></g></symbol>
+  <symbol id="twinkle" viewBox="0 0 20 20"><path d="M10 1c.8 5 3.8 8.2 9 9-5.2.8-8.2 4-9 9-.8-5-3.8-8.2-9-9 5.2-.8 8.2-4 9-9z" fill="none" stroke="#E2C8AF" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="M9 4.5l7.5 7.5L9 19.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<main class="wrap wd-only">
+
+  <!-- ===== ヘッダー ===== -->
+  <div class="qlabel" aria-hidden="true">
+    <svg><use href="#rays" stroke="#E7B2B8"/></svg><span>QUESTION</span>
+  </div>
+  <!-- ===== 質問（Webデザイン・年代のみ） ===== -->
+  <div class="stage">
+    <section class="panel show enter-fwd" id="step-age" aria-labelledby="t2">
+      <h1 class="title" id="t2">
+        <svg class="spark" stroke="#E6A7A5"><use href="#spark"/></svg>
+        <span>あなたの年代を<br>教えてください</span>
+        <svg class="spark r" stroke="#E6A7A5"><use href="#spark"/></svg>
+      </h1>
+      <div class="ages">
+        <button class="age a20 opt-i" type="button" data-age="20"><span class="name">20代の方</span><svg class="chev c20"><use href="#chev"/></svg></button>
+        <button class="age a30 opt-i" type="button" data-age="30"><span class="name">30代の方</span><svg class="chev c30"><use href="#chev"/></svg></button>
+        <button class="age a40 opt-i" type="button" data-age="40"><span class="name">40代以上の方</span><svg class="chev c40"><use href="#chev"/></svg></button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== フッター ===== -->
+  <div class="foot">
+    <div class="ill" aria-hidden="true">
+      <svg class="tw l"><use href="#twinkle"/></svg>
+      <img src="assets/v1-footer.png" alt="">
+      <svg class="tw r"><use href="#twinkle"/></svg>
+    </div>
+    <p>あなたに合ったイベントをご案内</p>
+    <svg class="wave" viewBox="0 0 140 12" aria-hidden="true"><path d="M3 9c25-6 50-7 70-5s45 3 64-2" fill="none" stroke="#E3B0B3" stroke-width="2.2" stroke-linecap="round"/></svg>
+  </div>
+
+</main>
+
+<script>
+(function () {
+  // Webデザイン専用：年代だけを選んでもらう
+  // ※ 普段の変更は同じフォルダの links.json を編集する。
+  //   下のURLは links.json が読み込めなかったときの予備（フォールバック）。
+  var LP = {
+    20: "https://lp.her-tech.jp/20wdig-pm",
+    30: "https://lp.her-tech.jp/30wdig-pm",
+    40: "https://lp.her-tech.jp/40wdig-pm"
+  };
+
+  function isValidUrl(u) {
+    if (typeof u !== "string") return false;
+    try { return new URL(u).protocol === "https:"; } catch (e) { return false; }
+  }
+  var linksReady = fetch("links.json?t=" + Date.now(), { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (data) {
+      ["20", "30", "40"].forEach(function (a) { if (data && isValidUrl(data[a])) LP[a] = data[a]; });
+    })
+    .catch(function () { /* 読み込めなくても予備のURLで遷移する */ });
+  function waitLinks() {
+    return Promise.race([linksReady, new Promise(function (res) { setTimeout(res, 1500); })]);
+  }
+
+  // このページに付いているパラメータ（?以降）をLPのURLへ引き継ぐ（同名キーはこのページ側を優先）
+  function buildUrl(base) {
+    var incoming = new URLSearchParams(window.location.search);
+    var url = new URL(base);
+    incoming.forEach(function (v, k) { url.searchParams.delete(k); });
+    incoming.forEach(function (v, k) { url.searchParams.append(k, v); });
+    return url.toString();
+  }
+
+  document.querySelectorAll("[data-age]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (btn.classList.contains("pressed")) return;
+      var age = btn.dataset.age, start = Date.now();
+      btn.classList.add("pressed");
+      setTimeout(function () { document.querySelector(".stage").classList.add("leaving"); }, 100);
+      waitLinks().then(function () {
+        var dest = buildUrl(LP[age]);
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: "cushion_select", cushion_page: "igwd", cushion_field: "wd", cushion_age: age, cushion_dest: dest });
+        setTimeout(function () { window.location.href = dest; }, Math.max(0, 330 - (Date.now() - start)));
+      });
+    });
+  });
+
+  // LPから「戻る」で帰ってきたとき（bfcache）に、押された状態を元に戻す
+  window.addEventListener("pageshow", function (e) {
+    if (!e.persisted) return;
+    document.querySelectorAll(".pressed").forEach(function (el) { el.classList.remove("pressed"); });
+    document.querySelector(".stage").classList.remove("leaving");
+  });
+})();
+</script>
+</body>
+</html>
