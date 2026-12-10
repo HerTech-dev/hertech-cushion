@@ -48,3 +48,11 @@ IGストーリーのタイアップリンクから流入したユーザーに「
 ## 更新方法
 
 `main` ブランチにpushすると、1〜2分でGitHub Pagesに反映される。
+
+## 計測（GTM / GA4）
+
+- GTMコンテナ：`GTM-MLCN75B9`（event.her-tech.jp 専用）。`igtieup/` と `igtieup/wd/` に設置済み
+- ページから送っている dataLayer イベント
+  - `cushion_field_select`（igtieup で分野を選んだとき）… `cushion_page`, `cushion_field`
+  - `cushion_select`（年代を選んでLPへ進むとき）… `cushion_page`, `cushion_field`, `cushion_age`, `cushion_dest`
+- LPへ移る前に、GTMのタグ送信完了を最大1.2秒待つ（GTMが読み込めなくても必ず遷移する）

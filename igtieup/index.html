@@ -2,6 +2,15 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<!-- Google Tag Manager -->
+<script>window.dataLayer = window.dataLayer || [];
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MLCN75B9');</script>
+<!-- End Google Tag Manager -->
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FBEDEC">
@@ -206,6 +215,11 @@
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MLCN75B9"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
 
 <div class="bg" aria-hidden="true">
   <svg viewBox="0 0 390 844" preserveAspectRatio="none" fill="none">
@@ -393,6 +407,8 @@
   document.querySelectorAll("[data-field]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       btn.classList.add("pressed");
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: "cushion_field_select", cushion_page: "igtieup", cushion_field: btn.dataset.field });
       setTimeout(function () { btn.classList.remove("pressed"); window.location.hash = btn.dataset.field; }, 120);
     });
   });
@@ -406,9 +422,15 @@
       waitLinks().then(function () {
         var dest = buildUrl(LP[f][age]);
         // GTM導入時に計測できるようにイベントを積む
+        // GTMへ計測イベントを送り、送信完了を待ってからLPへ（最大1.2秒待つ。GTMが動かなくても必ず遷移する）
+        var gone = false, minWait = Math.max(0, 330 - (Date.now() - start));
+        function go() { if (gone) return; gone = true; window.location.href = dest; }
         window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ event: "cushion_select", cushion_field: f, cushion_age: age, cushion_dest: dest });
-        setTimeout(function () { window.location.href = dest; }, Math.max(0, 330 - (Date.now() - start)));
+        window.dataLayer.push({
+          event: "cushion_select", cushion_page: "igtieup", cushion_field: f, cushion_age: age, cushion_dest: dest,
+          eventCallback: function () { setTimeout(go, minWait); }, eventTimeout: 1200
+        });
+        setTimeout(go, 1200 + minWait);
       });
     });
   });
